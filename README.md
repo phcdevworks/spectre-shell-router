@@ -29,18 +29,18 @@ it) and `spectre-init` (which scaffolds new apps against it).
 
 ## Documentation Map
 
-| Guide       | Path                         |
-| ----------- | ---------------------------- |
-| Agent rules | [AGENTS.md](AGENTS.md)       |
-| Claude Code | [CLAUDE.md](CLAUDE.md)       |
-| Codex       | [CODEX.md](CODEX.md)         |
-| Copilot     | [COPILOT.md](COPILOT.md)     |
-| Jules       | [JULES.md](JULES.md)         |
-| Grok        | [GROK.md](GROK.md)           |
-| Roadmap     | [ROADMAP.md](ROADMAP.md)     |
-| Todo        | [TODO.md](TODO.md)           |
-| Changelog   | [CHANGELOG.md](CHANGELOG.md) |
-| Security    | [SECURITY.md](SECURITY.md)   |
+| Guide       | Path                             |
+| ----------- | -------------------------------- |
+| Agent rules | [AGENTS.md](AGENTS.md)           |
+| Claude Code | [CLAUDE.md](CLAUDE.md)           |
+| Codex       | [CODEX.md](CODEX.md)             |
+| Copilot     | [COPILOT.md](COPILOT.md)         |
+| Antigravity | [ANTIGRAVITY.md](ANTIGRAVITY.md) |
+| Grok        | [GROK.md](GROK.md)               |
+| Roadmap     | [ROADMAP.md](ROADMAP.md)         |
+| Todo        | [TODO.md](TODO.md)               |
+| Changelog   | [CHANGELOG.md](CHANGELOG.md)     |
+| Security    | [SECURITY.md](SECURITY.md)       |
 
 [![npm version](https://img.shields.io/npm/v/@phcdevworks/spectre-shell-router.svg)](https://www.npmjs.com/package/@phcdevworks/spectre-shell-router)
 [![CI](https://img.shields.io/github/actions/workflow/status/phcdevworks/spectre-shell-router/ci.yml?branch=main&label=CI)](https://github.com/phcdevworks/spectre-shell-router/actions/workflows/ci.yml)
@@ -586,7 +586,7 @@ Useful scripts:
 
 AI-agent coordination starts in [AGENTS.md](./AGENTS.md), with companion
 guidance in [CLAUDE.md](./CLAUDE.md), [CODEX.md](./CODEX.md),
-[COPILOT.md](./COPILOT.md), [JULES.md](./JULES.md), [GROK.md](./GROK.md), and
+[COPILOT.md](./COPILOT.md), [ANTIGRAVITY.md](./ANTIGRAVITY.md), [GROK.md](./GROK.md), and
 [.github/copilot-instructions.md](./.github/copilot-instructions.md).
 
 ### Troubleshooting
@@ -600,13 +600,13 @@ guidance in [CLAUDE.md](./CLAUDE.md), [CODEX.md](./CODEX.md),
 
 ## AI And Automation Boundaries
 
-Claude Code (`claude-sonnet-4-6`) is the primary development agent for this
+Claude Code is the primary development agent for this
 repository. Codex handles releases, including cutting tagged releases and
-GitHub Releases, and production stabilization. Jules handles small automated
+GitHub Releases, and production stabilization. Antigravity handles small automated
 fixes and dependency updates. GitHub Copilot provides development support.
 
-Codex, Copilot, and Jules have commit, push, and tag authority and work directly
-on `main`. Claude Code has no git access and hands validated changes to Codex
+Codex, Copilot, and Antigravity have commit, push, and tag authority and work directly
+on `main`. Claude Code has read-only git access and hands validated changes to Codex
 or Bradley Potts. Pull requests require an explicit exception from Bradley Potts. Publishing to npm
 remains Bradley Potts's sole authority. See [AGENTS.md](AGENTS.md) for the
 full commit-policy and release-authority grant.
@@ -618,7 +618,7 @@ rules.
 
 ## Contributing
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md). The gate is `npm run check` — all of typecheck, lint, build, tests, and `check:ecosystem` must pass before a change is complete.
+See [CONTRIBUTING.md](./CONTRIBUTING.md). The gate is `npm run check` — all of typecheck, lint, build, tests, `check:version-sync`, and `check:ecosystem` must pass before a change is complete.
 
 ## Release Notes
 

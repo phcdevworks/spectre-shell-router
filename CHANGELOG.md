@@ -4,6 +4,31 @@ All notable changes to this project will be documented here. The format follows 
 
 ## [Unreleased]
 
+### Added
+
+- A manual `Publish to npm` GitHub Actions workflow publishes a tagged release
+  through npm Trusted Publishing (OIDC), so no npm token is stored. It refuses
+  to publish a version without a `v<version>` tag or one already on npm.
+  Trusted Publishing must be configured for this package on npmjs.com before
+  the first run.
+
+### Changed
+
+- Brought the repo to the companywide repo standard (`REPO_STANDARD.md` in both
+  HQ roots, 2026-12-15): standard `.editorconfig`, `.gitattributes`, and
+  `.claude/settings.json`, Dependabot config, and issue templates; every agent
+  guide carries the required sections; guides name Claude Code without a model
+  ID. Added `.codex/README.md` and a release-readiness playbook. Retired issue
+  templates `docs_request.md`; their standard replacements cover them.
+- Google Antigravity replaces Google Jules as the bounded automated-maintenance
+  agent (Bradley Potts, 2026-12-15), with the same scope and commit authority:
+  `JULES.md` is now `ANTIGRAVITY.md`, and every agent guide names Antigravity.
+- CI uses `actions/checkout@v7`, matching the other npm packages.
+- Claude Code now has read-only git access here, as companywide (Bradley
+  Potts, 2026-12-12): it may read status, diffs, and history, and every
+  mutating git command stays denied in the agent guides and
+  `.claude/settings.json`. Codex still executes all commits and pushes.
+
 ## [1.6.0] - 2026-10-17
 
 **Release Title:** Guard-Aware Navigation and Catch-All Routing

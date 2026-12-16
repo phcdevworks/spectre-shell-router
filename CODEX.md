@@ -15,7 +15,7 @@ Potts.
 Codex is now also responsible for executing git operations — commit, push,
 tag — for work Claude Code has validated and handed off in this repo, in
 addition to Codex's own documentation, release, and hygiene commits, since
-Claude Code has zero git access companywide as of 2026-08-13.
+Claude Code has read-only git access companywide as of 2026-12-12 (none from 2026-08-13).
 
 ## Operating Principles
 
@@ -72,7 +72,7 @@ Audit sequence:
 
 1. `README.md` — must accurately describe all public API types and behavior.
 2. `CHANGELOG.md` — must follow Keep a Changelog format with version links at the bottom.
-3. `CLAUDE.md`, `CODEX.md`, `JULES.md`, `GROK.md`, `COPILOT.md` — must stay internally consistent and
+3. `CLAUDE.md`, `CODEX.md`, `ANTIGRAVITY.md`, `GROK.md`, `COPILOT.md` — must stay internally consistent and
    agree with `AGENTS.md`'s authority hierarchy.
 4. `ROADMAP.md` — completed phases marked, active phase current.
 
@@ -121,7 +121,7 @@ Use this checklist before cutting every release (tag + GitHub Release).
 
 ### Pre-Release Validation
 
-- [ ] `npm run check` passes all gates clean (typecheck, lint, build, test, check:ecosystem).
+- [ ] `npm run check` passes all gates clean (typecheck, lint, build, test, check:version-sync, check:ecosystem).
 - [ ] CI is green on the release commit or branch.
 - [ ] `dist/` artifacts are in sync with source.
 - [ ] No unexpected runtime dependencies in `package.json`.
@@ -162,7 +162,10 @@ Use this checklist before cutting every release (tag + GitHub Release).
    headings, and every bullet. Never summarize, condense, paraphrase, add to,
    or omit the remaining changelog content — `--notes` inline freeform text
    is never used, even for a short release.
-7. `npm publish` is **not** run by Codex — that stays with Bradley Potts.
+7. `npm publish` is **not** run by Codex — that stays with Bradley Potts, who
+   runs the manual `Publish to npm` workflow
+   (`.github/workflows/publish.yml`) from the Actions tab once the tag is
+   pushed.
 
 ### Handoff
 
