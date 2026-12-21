@@ -14,6 +14,8 @@ All notable changes to this project will be documented here. The format follows 
 
 ### Changed
 
+- Updated the TypeScript 7 native compiler tooling to 7.1.2 and refreshed
+  compatible transitive development dependencies.
 - Brought the repo to the companywide repo standard (`REPO_STANDARD.md` in both
   HQ roots, 2026-12-15): standard `.editorconfig`, `.gitattributes`, and
   `.claude/settings.json`, Dependabot config, and issue templates; every agent
